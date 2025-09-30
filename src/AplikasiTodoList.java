@@ -3,7 +3,7 @@ public class AplikasiTodoList {
     public static String[] model = new String[10];
 
     public static void main(String[] args) {
-        testAddTodoList();
+        testDeleteTodoList();
     }
 
     /**
@@ -76,9 +76,32 @@ public class AplikasiTodoList {
         } else if (model[number - 1] == null) {
             return false;
         } else {
-            model[number - 1] = null;
+            for (int i = number - 1; i < model.length; i++) {
+                if (i == model.length - 1) {
+                    model[i] = null;
+                } else {
+                    model[i] = model[i + 1];
+                }
+            }
             return true;
         }
+    }
+
+    public static void testDeleteTodoList() {
+        addTodoList("Satu");
+        addTodoList("Dua");
+        addTodoList("Tiga");
+
+        var result = deleteTodoList(20);
+        System.out.println(result);
+
+        result = deleteTodoList(4);
+        System.out.println(result);
+
+        result = deleteTodoList(2);
+        System.out.println(result);
+
+        showTodoList();
     }
 
     /**
