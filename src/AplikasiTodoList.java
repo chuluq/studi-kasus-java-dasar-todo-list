@@ -24,4 +24,20 @@ public class AplikasiTodoList {
      */
     public static void deleteTodoList() {
     }
+
+    /**
+     * Menampilkan view todo list
+     */
+    public static void viewShowTodoList() {
+    }
+
+    /**
+     * Menampilkan view menambahkan todo list
+     */
+    public static void viewAddTodoList() {}
+
+    /**
+     * Menampilkan view menghapus todo list
+     */
+    public static void viewDeleteTodoList() {}
 }
