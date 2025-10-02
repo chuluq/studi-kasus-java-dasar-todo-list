@@ -5,7 +5,7 @@ public class AplikasiTodoList {
     public static java.util.Scanner scanner = new java.util.Scanner(System.in);
 
     public static void main(String[] args) {
-        testViewAddTodoList();
+        testViewDeleteTodoList();
     }
 
     /**
@@ -178,5 +178,29 @@ public class AplikasiTodoList {
      * Menampilkan view menghapus todo list
      */
     public static void viewDeleteTodoList() {
+        System.out.println("MENGHAPUS TODOLIST");
+
+        var number = input("Nomor yang dihapus (x jika batal)");
+
+        if (number.equals("x")) {
+            // batal
+        } else {
+            boolean success = deleteTodoList(Integer.valueOf(number));
+            if (!success) {
+                System.out.println("Gagal menghapus todolist: " + number);
+            }
+        }
+    }
+
+    public static void testViewDeleteTodoList() {
+        addTodoList("Satu");
+        addTodoList("Dua");
+        addTodoList("Tiga");
+
+        showTodoList();
+
+        viewDeleteTodoList();
+
+        showTodoList();
     }
 }
