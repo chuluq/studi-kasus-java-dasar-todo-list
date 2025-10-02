@@ -5,7 +5,7 @@ public class AplikasiTodoList {
     public static java.util.Scanner scanner = new java.util.Scanner(System.in);
 
     public static void main(String[] args) {
-        testViewShowTodoList();
+        testViewAddTodoList();
     }
 
     /**
@@ -157,6 +157,21 @@ public class AplikasiTodoList {
      * Menampilkan view menambahkan todo list
      */
     public static void viewAddTodoList() {
+        System.out.println("MENAMBAH TODOLIST");
+
+        var todo = input("Todo (x jika batal)");
+
+        if (todo.equals("x")) {
+            // batal
+        } else {
+            addTodoList(todo);
+        }
+    }
+
+    public static void testViewAddTodoList() {
+        viewAddTodoList();
+
+        showTodoList();
     }
 
     /**
